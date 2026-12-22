@@ -8,6 +8,12 @@ choose features, train and tune machine-learning classifiers, and download the r
 - **Backend:** Python with FastAPI, scikit-learn, SciPy, python-docx and openpyxl (in `backend/`)
 - Everything runs on your own computer. Your data is never uploaded anywhere else.
 
+## Walkthrough video
+
+
+A 3½-minute tour of the whole workflow, without sound. A full-quality (1080p) copy is in
+[`docs/Spectral_Classifier_Studio_walkthrough.mp4`](docs/Spectral_Classifier_Studio_walkthrough.mp4).
+
 ## Quick start
 
 The project has two ready-to-use folders, one per system. Each holds a complete copy of the app and a short
@@ -71,8 +77,6 @@ rely on it.
 
 **Developer mode** (live reload while editing the code): run `./start.sh` in a terminal. It starts the backend on
 port 8000 and the Vite dev server on http://localhost:5173. Requirements: Python 3.10+ and Node.js 18+.
-
-A walkthrough video (3½ minutes, no sound) is in `docs/Spectral_Classifier_Studio_walkthrough.mp4`.
 
 To try the tool without your own data, click **Load demo dataset**. This loads 120 simulated Raman-like spectra
 in 3 groups. The `sample_data/` folder holds the same spectra as files, so you can test the different upload layouts.
