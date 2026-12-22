@@ -11,6 +11,10 @@ choose features, train and tune machine-learning classifiers, and download the r
 ## Walkthrough video
 
 
+
+https://github.com/user-attachments/assets/b0d8574f-ed68-4d8d-bcc7-0ca8721cf94a
+
+
 A 3½-minute tour of the whole workflow, without sound. A full-quality (1080p) copy is in
 [`docs/Spectral_Classifier_Studio_walkthrough.mp4`](docs/Spectral_Classifier_Studio_walkthrough.mp4).
 
