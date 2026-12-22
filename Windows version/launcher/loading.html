@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starting… · Miyan's Lab Spectral Classifier Studio</title>
+<link rel="icon" href="/icon.svg">
+<style>
+  :root { --navy: #13243d; --ink: #e9eef6; --muted: #9fb0c8; --line: rgba(255, 255, 255, 0.12); --ok: #39c16c; --bad: #ff7b7b; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink);
+    background: radial-gradient(1200px 700px at 50% -10%, #24426b 0%, transparent 60%), linear-gradient(180deg, var(--navy) 0%, #0b1626 100%);
+    display: grid; place-items: center; padding: 24px; -webkit-font-smoothing: antialiased;
+  }
+  main { width: min(520px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .icon { width: 120px; height: 120px; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35)); animation: float 3.2s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  .lab { margin-top: 18px; color: #9fd0ff; font-size: 12.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+  h1 { margin: 4px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; min-height: 1.4em; }
+  .bar { width: 100%; height: 6px; margin: 26px 0 8px; background: rgba(255, 255, 255, 0.1); border-radius: 99px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #4f9cf0, #9fd0ff); border-radius: 99px; transition: width 0.5s ease; }
+  .bar.busy span { position: relative; overflow: hidden; }
+  .bar.busy span::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent); animation: sheen 1.3s linear infinite; }
+  @keyframes sheen { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  ol { list-style: none; margin: 14px 0 0; padding: 0; width: 100%; text-align: left; }
+  li { display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  li:last-child { border-bottom: 0; }
+  li .mark { width: 20px; height: 20px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.22); }
+  li.running { color: var(--ink); }
+  li.running .mark { border-color: rgba(159, 208, 255, 0.35); border-top-color: #9fd0ff; animation: spin 0.8s linear infinite; }
+  li.done { color: var(--ink); }
+  li.done .mark { border: 0; background: var(--ok); }
+  li.done .mark::after { content: ''; width: 9px; height: 5px; border: solid #fff; border-width: 0 0 2.2px 2.2px; transform: translateY(-1px) rotate(-45deg); }
+  li.error { color: #ffd6d6; }
+  li.error .mark { border: 0; background: var(--bad); }
+  li.error .mark::after { content: '!'; color: #fff; font-weight: 800; font-size: 13px; }
+  li .label { flex: 1; }
+  li .detail { color: var(--muted); font-size: 12.5px; text-align: right; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .note { margin-top: 18px; padding: 10px 14px; border-radius: 10px; background: rgba(159, 208, 255, 0.1); border: 1px solid rgba(159, 208, 255, 0.25); color: #cfe3fb; font-size: 13px; line-height: 1.45; }
+  .error-box { margin-top: 18px; width: 100%; text-align: left; padding: 14px 16px; border-radius: 12px; background: rgba(255, 123, 123, 0.1); border: 1px solid rgba(255, 123, 123, 0.35); }
+  .error-box strong { display: block; color: #ffd6d6; font-size: 15px; }
+  .error-box p { margin: 6px 0 0; color: #f3dede; font-size: 13.5px; line-height: 1.45; }
+  details { margin-top: 14px; width: 100%; text-align: left; }
+  summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
+  pre { margin: 8px 0 0; max-height: 220px; overflow: auto; padding: 10px 12px; background: rgba(0, 0, 0, 0.3); border-radius: 8px; font: 11.5px/1.45 ui-monospace, Menlo, monospace; color: #cbd5e1; white-space: pre-wrap; word-break: break-word; }
+  .foot { margin-top: 26px; color: #6f84a1; font-size: 12px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="/icon.svg" alt="">
+  <div class="lab">Miyan's Lab</div>
+  <h1>Spectral Classifier Studio</h1>
+  <p class="sub" id="sub">Getting everything ready…</p>
+  <div class="bar busy" id="bar"><span id="fill"></span></div>
+  <ol id="steps"></ol>
+  <div class="note" id="note" hidden>First start on this computer: the analysis packages are being installed. This takes a few minutes and only happens once.</div>
+  <div class="error-box" id="error" hidden><strong id="error-title"></strong><p id="error-hint"></p></div>
+  <details id="details" hidden><summary>Show details</summary><pre id="log"></pre></details>
+  <div class="foot">Runs on this computer. Your data never leaves it.</div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id)
+  let misses = 0, redirected = false
+  function render(s) {
+    const steps = s.steps
+    $('steps').innerHTML = steps.map((st) =>
+      `<li class="${st.state}"><span class="mark"></span><span class="label">${esc(st.label)}</span><span class="detail">${esc(st.detail || '')}</span></li>`).join('')
+    const done = steps.filter((st) => st.state === 'done').length
+    $('fill').style.width = `${Math.max(6, (100 * (done + (steps.some((st) => st.state === 'running') ? 0.5 : 0))) / steps.length)}%`
+    $('note').hidden = !s.first_run || !!s.ready_url || !!s.error
+    const running = steps.find((st) => st.state === 'running')
+    if (s.error) {
+      $('sub').textContent = 'The app could not start.'
+      $('bar').hidden = true
+      $('error').hidden = false
+      $('error-title').textContent = s.error
+      $('error-hint').textContent = s.hint || ''
+      $('details').hidden = false
+      $('details').open = true
+    } else if (s.ready_url) {
+      $('sub').textContent = 'Ready. Opening the app…'
+      $('fill').style.width = '100%'
+      $('bar').classList.remove('busy')
+      if (!redirected) { redirected = true; setTimeout(() => location.replace(s.ready_url), 700) }
+    } else {
+      $('sub').textContent = running ? `${running.label}…` : 'Getting everything ready…'
+      $('details').hidden = !s.first_run
+    }
+    const log = $('log'), atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 4
+    log.textContent = s.log.join('\n')
+    if (atEnd) log.scrollTop = log.scrollHeight
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])) }
+  async function poll() {
+    if (redirected) return
+    try {
+      const r = await fetch('/status', { cache: 'no-store' })
+      render(await r.json())
+      misses = 0
+    } catch {
+      if (++misses > 8) {
+        $('sub').textContent = 'The launcher stopped. Close this tab and open the app again.'
+        $('bar').hidden = true
+        return
+      }
+    }
+    setTimeout(poll, 350)
+  }
+  poll()
+</script>
+</body>
+</html>

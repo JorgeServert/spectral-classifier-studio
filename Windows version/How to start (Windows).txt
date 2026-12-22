@@ -1,0 +1,32 @@
+Miyan's Lab Spectral Classifier Studio - Windows
+================================================
+
+Starting it
+  1. If you received a zip file, extract it first: right-click it and choose "Extract All...".
+     (It does not run from inside the zip.) Put the folder wherever you like.
+  2. In the folder, double-click "Miyan's Lab Spectral Classifier Studio.cmd".
+  3. Windows may say "Windows protected your PC": click "More info", then "Run anyway".
+     It may instead ask "Do you want to run this file?": click "Run".
+     This happens because the file came from the internet; it is asked only the first time.
+
+The first start sets everything up by itself (nothing needs to be installed first):
+  - a small window shows Python being downloaded (about 50 MB, once);
+  - then the browser opens a loading screen while the analysis packages install
+    (a few minutes, about 500 MB, once; the computer needs to be online);
+  - then the app opens in the browser.
+Later starts take a few seconds. The first start also adds the app to the Start menu
+and puts a shortcut on the Desktop.
+
+Stopping it: click "Quit app" in the app, or just close the tab (it stops by itself
+30 minutes later).
+
+Needs Windows 10 (version 1803 or newer) or Windows 11, on an Intel, AMD or ARM PC.
+
+Where things are kept: the program is this folder; Python, the packages and the logs are in
+  %LOCALAPPDATA%\Miyan's Lab Spectral Classifier Studio
+(paste that into the File Explorer address bar). To remove the app, delete this folder,
+that folder, and the Start menu and Desktop shortcuts.
+
+If it does not start: a message box says what went wrong. On a work or university PC, an
+administrator may have blocked PowerShell scripts; ask them to allow this app. The logs in
+the "runtime" folder inside the folder above show the details.

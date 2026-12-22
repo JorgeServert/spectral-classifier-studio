@@ -1,0 +1,27 @@
+Miyan's Lab Spectral Classifier Studio - Mac
+============================================
+
+Starting it
+  Double-click "Miyan's Lab Spectral Classifier Studio" (the app with the spectrum icon).
+  You can first move it anywhere you like, for example into Applications.
+
+  If the app came from someone else (downloaded, or sent by email or AirDrop), macOS blocks
+  the first opening because the app is not signed with an Apple developer certificate:
+    - macOS 15 or newer: open System Settings > Privacy & Security, scroll down and click
+      "Open Anyway".
+    - older macOS: right-click the app, choose "Open", then "Open" again.
+  This is needed only once.
+
+The first start sets everything up by itself (nothing needs to be installed first): if the
+Mac has no Python, the app downloads a private copy (about 25 MB). A loading screen in the
+browser then shows the analysis packages installing (a few minutes, about 550 MB, once; the
+Mac needs to be online), and the app opens in the browser. Later starts take a few seconds.
+
+Stopping it: click "Quit app" in the app, or just close the tab (it stops by itself
+30 minutes later).
+
+Needs macOS 11 or newer, on an Apple silicon or Intel Mac.
+
+Where things are kept: Python, the packages and the logs are in
+  ~/Library/Application Support/Miyan's Lab Spectral Classifier Studio
+(in Finder: Go > Go to Folder..., then paste that). To remove the app, delete it and that folder.
